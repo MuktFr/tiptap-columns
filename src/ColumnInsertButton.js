@@ -48,8 +48,8 @@ class InsertButtonView {
 
 		this.button = document.createElement('button');
 		this.button.type = 'button';
+		// Empty: the stylesheet draws the "+", so a theme can replace it with CSS alone
 		this.button.className = options.className;
-		this.button.textContent = '+';
 		this.button.setAttribute('aria-label', options.labels.insertColumn);
 		this.button.title = options.labels.insertColumn;
 		this.button.hidden = true;

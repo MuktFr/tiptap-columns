@@ -98,6 +98,15 @@ If you change the names, copy the stylesheet and rename them there too.
 | `className` | `tiptap-columns__insert-button` |
 | `labels.insertColumn` | `Insert a column` |
 
+The button is empty: its label is in `aria-label` and `title`, and the stylesheet draws the "+" as its background. To show an icon instead, replace `background` in your own CSS, or add the class of an icon font to `className`:
+
+```css
+.tiptap-columns__insert-button {
+	border: 0;
+	background: url(plus.svg) center / contain no-repeat;
+}
+```
+
 ## Commands
 
 The commands for a column act on the column holding the cursor, or on the column at `pos`. The commands for a group do the same with the nearest group. The word "remove" keeps the content and "delete" deletes it.

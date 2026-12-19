@@ -56,6 +56,14 @@ describe('ColumnInsertButton', () => {
 		editor.destroy();
 	});
 
+	test('the button is empty, so its look belongs to the stylesheet', () => {
+		const editor = createEditor([columns({}, column({}, p('one')), column({}, p('two')))], { extensions });
+		const button = editor.view.dom.parentElement.querySelector('.tiptap-columns__insert-button');
+		expect(button.textContent).toBe('');
+		expect(button.childElementCount).toBe(0);
+		editor.destroy();
+	});
+
 	test('removes the button with the editor', () => {
 		const editor = createEditor([p('one')], { extensions });
 		const parent = editor.view.dom.parentElement;

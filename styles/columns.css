@@ -83,7 +83,11 @@
 	transform: translate(-50%, -50%);
 	border: 1px solid currentColor;
 	border-radius: 50%;
-	background: Canvas;
+	/* The "+" is two centred bars: replace `background` to use an icon instead */
+	background:
+		linear-gradient(currentColor, currentColor) center / 50% 2px no-repeat,
+		linear-gradient(currentColor, currentColor) center / 2px 50% no-repeat,
+		Canvas;
 	color: CanvasText;
 	font: inherit;
 	line-height: 1;
