@@ -1,0 +1,38 @@
+{
+	"name": "tiptap-columns",
+	"version": "0.1.0",
+	"description": "Columns for TipTap 3: any number of columns, sizes, and what to do when space runs out",
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		".": "./src/index.js",
+		"./styles/columns.css": "./styles/columns.css"
+	},
+	"files": [
+		"src",
+		"styles"
+	],
+	"keywords": [
+		"tiptap",
+		"prosemirror",
+		"columns",
+		"layout"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/MuktFr/tiptap-columns.git"
+	},
+	"scripts": {
+		"test": "bun test"
+	},
+	"peerDependencies": {
+		"@tiptap/core": "^3.0.0",
+		"@tiptap/pm": "^3.0.0"
+	},
+	"devDependencies": {
+		"@happy-dom/global-registrator": "^21.0.4",
+		"@tiptap/core": "3.32.0",
+		"@tiptap/pm": "3.32.0",
+		"@tiptap/starter-kit": "3.32.0"
+	}
+}
