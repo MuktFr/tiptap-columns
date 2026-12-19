@@ -1,0 +1,91 @@
+/*
+	Optional stylesheet of tiptap-columns.
+	Columns start stacked, and go side by side when the group is wider than 40em.
+	With other class or variable names, copy this file and rename them.
+*/
+
+/* Layout: the same on the site and in the editor */
+
+.tiptap-columns {
+	--tiptap-columns-gap: 2em;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tiptap-columns-gap);
+	container-type: inline-size;
+}
+
+.tiptap-columns__column {
+	flex: 1 1 100%;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/* The threshold is written as is: a container query cannot read a variable */
+@container (min-width: 40em) {
+	.tiptap-columns > .tiptap-columns__column {
+		flex: 1 1 0;
+	}
+	.tiptap-columns > .tiptap-columns__column_sized {
+		flex: 0 0 var(--tiptap-columns-width);
+	}
+}
+
+.tiptap-columns_not-stacked {
+	flex-wrap: nowrap;
+}
+.tiptap-columns_not-stacked > .tiptap-columns__column {
+	flex: 1 1 0;
+}
+.tiptap-columns_not-stacked > .tiptap-columns__column_sized {
+	flex: 0 0 var(--tiptap-columns-width);
+}
+
+/* Wrapping replaces stacking, and wins over not-stacked */
+.tiptap-columns.tiptap-columns_wrap {
+	flex-wrap: wrap;
+}
+.tiptap-columns.tiptap-columns_wrap > .tiptap-columns__column {
+	flex: 1 1 var(--tiptap-columns-min-width, 15em);
+}
+.tiptap-columns.tiptap-columns_wrap > .tiptap-columns__column_sized {
+	flex: 0 1 var(--tiptap-columns-width);
+	min-width: min(100%, var(--tiptap-columns-min-width, 15em));
+}
+
+/*
+	Editor only. At rest, nothing shows the columns.
+	The column holding the cursor gets a solid line, its neighbours the same faint line.
+	A selected group is the other way round. An outline never moves the layout.
+*/
+
+.ProseMirror .tiptap-columns,
+.ProseMirror .tiptap-columns__column {
+	outline: 1px solid transparent;
+	outline-offset: 2px;
+}
+
+.ProseMirror .tiptap-columns_active > .tiptap-columns__column,
+.ProseMirror .tiptap-columns.ProseMirror-selectednode > .tiptap-columns__column {
+	outline-color: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.ProseMirror .tiptap-columns_active > .tiptap-columns__column_active,
+.ProseMirror .tiptap-columns.ProseMirror-selectednode {
+	outline-color: currentColor;
+}
+
+/* The "+" between two columns */
+.tiptap-columns__insert-button {
+	z-index: 10;
+	width: 1.5em;
+	height: 1.5em;
+	padding: 0;
+	transform: translate(-50%, -50%);
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	background: Canvas;
+	color: CanvasText;
+	font: inherit;
+	line-height: 1;
+	cursor: pointer;
+}
