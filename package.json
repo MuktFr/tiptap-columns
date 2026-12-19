@@ -1,6 +1,6 @@
 {
 	"name": "tiptap-columns",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Columns for TipTap 3: any number of columns, sizes, and what to do when space runs out",
 	"license": "MIT",
 	"type": "module",
